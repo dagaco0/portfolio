@@ -1,6 +1,6 @@
 # Portfolio
 
-Source of <https://dagaco0.github.io/portfolio/>. Plain HTML, CSS and JavaScript with no build step: GitHub Pages publishes the `public_diplay` branch, so push there too: `git push origin master master:public_diplay`.
+Source of <https://dagaco0.github.io/portfolio/>. Plain HTML, CSS and JavaScript with no build step: GitHub Pages publishes the `public_diplay` branch, so push there too: `git push origin timeline:public_diplay`. The live site is the `timeline` branch; `master` holds the version with separate lists.
 
 | File | What it is |
 |---|---|
