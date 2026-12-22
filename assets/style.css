@@ -89,12 +89,20 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
 .logos { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 .logos img { width: 2.1rem; height: 2.1rem; padding: .25rem; background: #fff; border: 1px solid var(--rule); border-radius: 4px; }
 .flag { width: 1.15rem; height: 1.15rem; margin-right: .4rem; vertical-align: -.2em; }
-.path { margin-top: 1.25rem; list-style: none; }
-.path li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: .25rem 1.5rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); }
-.path .when { color: var(--muted); font-variant-numeric: tabular-nums; }
-.path h3 { font-size: 1.2rem; }
-.path .where { color: var(--muted); }
-.path p + p { margin-top: .4rem; max-width: 40rem; }
+
+/* Timeline: logos sit on the line, newest first */
+.timeline { --mark: 3.5rem; list-style: none; margin: 1.75rem 0 0; padding: 0; }
+.timeline li { position: relative; min-height: var(--mark); padding: 0 0 2.25rem calc(var(--mark) + 1.4rem); }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li:not(:last-child)::before { content: ""; position: absolute; top: var(--mark); bottom: 0; left: calc(var(--mark) / 2 - 1px); width: 2px; background: var(--rule); }
+.mark { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: var(--mark); height: var(--mark); background: #fff; border: 1px solid var(--rule); border-radius: 6px; }
+.mark img { width: 82%; height: 82%; }
+.mark .icon { width: 1.9rem; height: 1.9rem; margin: 0; stroke: #234a73; }
+.when { color: var(--muted); font-size: .97rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.kind { margin-left: .5rem; padding: .05rem .5rem; border: 1px solid var(--rule); border-radius: 3px; font-size: .85rem; }
+.timeline h3 { margin-top: .3rem; font-size: 1.2rem; }
+.where { color: var(--muted); }
+.where + p { margin-top: .3rem; max-width: 40rem; }
 
 @media (max-width: 900px) {
   .page { grid-template: "bar" auto "side" auto "main" auto / minmax(0, 1fr); }
@@ -104,10 +112,12 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
   .intro { padding-top: 2.25rem; }
 }
 @media (max-width: 600px) {
+  .timeline { --mark: 2.75rem; }
+  .timeline li { padding-left: calc(var(--mark) + 1rem); }
   .top > a { display: none; }   /* the sections follow in order right below */
   .stick > .who { padding-right: 0; grid-row: 2; }
   .portrait { margin: 0 0 1rem; }
-  .skills > div, .path li { grid-template-columns: minmax(0, 1fr); }
+  .skills > div { grid-template-columns: minmax(0, 1fr); }
   .skills dd { padding-left: 2.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
