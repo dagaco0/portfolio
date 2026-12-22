@@ -1,11 +1,12 @@
 # Portfolio
 
-Source of <https://dagaco0.github.io/portfolio/>. Plain HTML, CSS and JavaScript with no build step: push to `master` and GitHub Pages publishes it.
+Source of <https://dagaco0.github.io/portfolio/>. Plain HTML, CSS and JavaScript with no build step: GitHub Pages publishes the `public_diplay` branch, so push there too: `git push origin master master:public_diplay`.
 
 | File | What it is |
 |---|---|
 | `index.html` / `es/index.html` | The page in English / Spanish. Change both. |
 | `assets/style.css` | Colours, type and layout |
+| `assets/theme.js` | The day/night switch. Night colours are at the top of `style.css` |
 | `cv/` | The CV as PDF, and the HTML each PDF is printed from |
 
 ## Adding a project

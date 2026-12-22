@@ -14,6 +14,13 @@
 <link rel="alternate" hreflang="es" href="https://dagaco0.github.io/portfolio/es/">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
+<script>
+  // Runs before the page paints, so night mode never flashes white.
+  (function () {
+    var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +32,16 @@
       <a href="#education">Education</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
-      <a href="es/" lang="es" hreflang="es">Español</a>
+      <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="./" aria-current="page" lang="en" hreflang="en" aria-label="English" title="English">EN</a>
+        <a href="es/" lang="es" hreflang="es" aria-label="Español" title="Español">ES</a>
+      </div>
+      <button id="theme" class="theme" type="button" aria-label="Night mode" title="Night mode" aria-pressed="false" hidden>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      </div>
     </nav>
     <div class="lead">
       <div class="intro">
@@ -107,5 +123,6 @@
     </div>
   </section>
 </main>
+<script src="assets/theme.js"></script>
 </body>
 </html>

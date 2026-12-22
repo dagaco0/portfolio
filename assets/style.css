@@ -5,10 +5,21 @@
   --rule: #cbd5df;
   --sky: #90abc9;      /* the background of the portrait */
   --deep: #234a73;
+  --on-ink: #ffffff;   /* text on dark buttons */
   --display: Bahnschrift, "DIN Alternate", "DIN 2014", Roboto, system-ui, sans-serif;
   --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 4rem);
   color-scheme: light;
+}
+[data-theme="dark"] {
+  --ground: #0f1922;
+  --ink: #e6edf4;
+  --muted: #a3b3c2;
+  --rule: #2c3c4b;
+  --sky: #1a2d40;
+  --deep: #90abc9;
+  --on-ink: #0f1922;
+  color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -19,7 +30,7 @@ a { color: var(--deep); text-underline-offset: .2em; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .wrap { max-width: 72rem; margin: 0 auto; padding-inline: var(--gutter); }
 .skip { position: absolute; left: -99rem; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 2; background: #fff; padding: .5rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; background: var(--ground); padding: .5rem 1rem; }
 
 /* Hero */
 .hero { background: var(--sky); }
@@ -27,16 +38,30 @@ a { color: var(--deep); text-underline-offset: .2em; }
 .top a { color: var(--ink); text-decoration: none; padding-block: .25rem; }
 .top a:hover { text-decoration: underline; }
 .top .name { font-family: var(--display); font-weight: 600; margin-right: auto; }
+.tools { align-self: center; display: flex; gap: .6rem; }
+.lang { display: flex; height: 2.25rem; border: 1px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.top .lang a { display: grid; place-items: center; width: 2.5rem; padding: 0; font: 600 .95rem/1 var(--display); }
+.top .lang a:hover { background: color-mix(in srgb, var(--ink) 18%, transparent); text-decoration: none; }
+.top .lang a[aria-current] { background: var(--ink); color: var(--on-ink); }
+.lang a:focus-visible { outline-offset: -4px; }
+.lang a[aria-current]:focus-visible { outline-color: var(--on-ink); }
+.theme { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; padding: 0; color: var(--ink); background: none; border: 1px solid currentColor; border-radius: 4px; cursor: pointer; }
+.theme[hidden] { display: none; }
+.theme:hover { background: var(--ink); color: var(--on-ink); }
+.theme svg { width: 1.2rem; height: 1.2rem; }
+[data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }
 .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: end; }
 .intro { padding-block: clamp(2rem, 6vw, 5rem) clamp(2.5rem, 6vw, 5rem); align-self: center; }
 h1 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.015em; }
 .intro p { margin-top: 1.25rem; max-width: 34rem; font-size: 1.15rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 .btn { display: inline-block; padding: .7rem 1.2rem; border: 2px solid var(--ink); border-radius: 4px; color: var(--ink); font-weight: 600; text-decoration: none; }
-.btn.solid { background: var(--ink); color: #fff; }
-.btn:hover { background: var(--deep); border-color: var(--deep); color: #fff; }
+.btn.solid { background: var(--ink); color: var(--on-ink); }
+.btn:hover { background: var(--deep); border-color: var(--deep); color: var(--on-ink); }
 /* The portrait has the same blue behind it, so its edges disappear. */
 .portrait { display: block; width: 100%; height: auto; }
+/* At night the photo keeps its own blue and becomes a panel. */
+[data-theme="dark"] .portrait { border-radius: 6px 6px 0 0; }
 
 /* Sections */
 section { padding-block: clamp(3rem, 7vw, 5.5rem); }
@@ -64,8 +89,8 @@ h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); }
   .portrait { width: min(15rem, 70%); }
 }
 @media (max-width: 600px) {
-  .top { column-gap: 1.1rem; }
-  .top .name { flex-basis: 100%; }
+  .top { column-gap: .85rem; }
+  .top > a:not(.name) { order: 1; font-size: .9rem; }
   .skills > div, .path li { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
