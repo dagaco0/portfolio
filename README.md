@@ -6,6 +6,8 @@ Source of <https://dagaco0.github.io/portfolio/>. Plain HTML, CSS and JavaScript
 |---|---|
 | `index.html` / `es/index.html` | The page in English / Spanish. Change both. |
 | `assets/style.css` | Colours, type and layout |
+| `assets/portrait.jpg` / `daniel.jpg` | The photo on the page / on the CVs |
+| `assets/logos/` | Technology logos and language flags, taken from the CV |
 | `assets/theme.js` | The day/night switch. Night colours are at the top of `style.css` |
 | `cv/` | The CV as PDF, and the HTML each PDF is printed from |
 
